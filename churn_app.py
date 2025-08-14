@@ -14,7 +14,7 @@ from sklearn.metrics import accuracy_score, classification_report
 # ==============================
 @st.cache_data
 def load_data():
-    df = pd.read_csv(r"C:\Users\AREEN\Desktop\Churn project\WA_Fn-UseC_-Telco-Customer-Churn.csv")  # Ensure file is in same folder
+    df = pd.read_csv("WA_Fn-UseC_-Telco-Customer-Churn.csv")  
     df.dropna(inplace=True)
     df['TotalCharges'] = pd.to_numeric(df['TotalCharges'], errors='coerce')
     df.dropna(subset=['TotalCharges'], inplace=True)
@@ -90,4 +90,5 @@ if st.checkbox("Show Model Performance"):
     acc = accuracy_score(y_test, y_pred)
     st.write(f"*Accuracy:* {acc:.2f}")
     st.text("Classification Report:")
+
     st.text(classification_report(y_test, y_pred))
